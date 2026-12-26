@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OPN Studio</title>
+<meta name="description" content="OPN Studio, sound design et montage vidéo. Sans le son, il manque quelque chose.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../media/icone.svg" type="image/svg+xml">
+<link rel="preload" href="affiche.webp" as="image">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="muet">
+<header>
+  <a class="logo" href="./" aria-label="OPN Studio"></a>
+  <nav aria-label="Contact"><a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a><a href="https://www.instagram.com/studio_opn/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@opn_studio" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/SEB_DZN" target="_blank" rel="noopener">X</a></nav>
+</header>
+<main>
+  <div id="film">
+    <video class="la" muted playsinline preload="auto" poster="affiche.webp"></video>
+    <video muted playsinline preload="metadata"></video>
+    <div class="gris g"></div><div class="gris d"></div>
+    <div class="ombre"></div>
+  </div>
+  <h1><span class="sans">Il manque <br>quelque chose.</span><span class="avec" aria-live="polite"></span></h1>
+  <div class="boutons"><button id="son">Mettre le son</button><button id="plein">Plein écran</button></div>
+  <div id="liste" role="group" aria-label="Vidéos"></div>
+</main>
+<footer><a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
+<script src="app.js?v=4"></script>
+</body>
+</html>
