@@ -1,18 +1,19 @@
 'use strict';{
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,corps=document.body.classList,F='../media/films/';
 const T=[['oppenheimer','Oppenheimer',7.15],['odyssey','The Odyssey',6.95],['creator','The Creator',5.9],['etoile','L’étoile respire',0],['cyclope','Le cri du cyclope',0],['showreel','Showreel 2026',0]].map(([id,nom,deb],i)=>({id,nom,deb,i}));
-const film=$('#film'),son=$('#son'),liste=$('#liste'),V=[...document.querySelectorAll('#film video')];let a=0,ici=T[0],bruit=false,av1=false,beni=false,attend=null,veille=0;
+const film=$('#film'),son=$('#son'),liste=$('#liste'),V=[...document.querySelectorAll('#film video')];const mot=$('.mot'),barres=[...document.querySelectorAll('.barres i')],vp=$('#vp'),vue=oui=>{corps.toggle('viewport',oui);vp.textContent=oui?'Voir le rendu':'Voir le viewport';vp.setAttribute('aria-pressed',String(oui))};
+let a=0,ici=T[0],bruit=false,av1=false,beni=false,attend=null,veille=0;
 for(const f of T){const b=document.createElement('button');b.innerHTML='<i></i><span></span>';b.lastChild.textContent=f.nom;f.b=b;f.trait=b.firstChild;liste.append(b)}
 
 // ------- charger un film dans un des deux lecteurs
-const src=f=>`${F}${f.id}${av1?'-av1':''}.mp4${f.deb?'#t='+f.deb:''}`;
-function mets(v,f){if(v.f==f&&v.src)return;v.f=f;v.src=src(f);v.classList.toggle('debout',f.i==3||f.i==4);v.classList.toggle('entier',(f.i==3||f.i==4)&&corps.contains('large'));v.load()}
+const src=f=>`${F}${f.id=='showreel'?'showreel-double':f.id}${av1?'-av1':''}.mp4${f.deb?'#t='+f.deb:''}`;
+function mets(v,f){if(v.f==f&&v.src)return;v.f=f;v.src=src(f);v.classList.toggle('double',f.id=='showreel');v.load()}
 for(const v of V){v.addEventListener('loadedmetadata',()=>{if(v.f&&v.f.deb&&v.currentTime<v.f.deb-.3)v.currentTime=v.f.deb});v.addEventListener('ended',()=>{if(v==V[a])coupe(T[(ici.i+1)%6])});v.addEventListener('error',()=>{if(av1&&v.f){av1=false;const f=v.f;v.f=null;mets(v,f);if(v==V[a]||attend==f)v.play().catch(()=>{})}})}
 // changer de film : un cut, franc, des que le suivant est pret
 function coupe(f){if(f==ici&&!attend)return;const n=V[1-a];attend=f;mets(n,f);if(Math.abs(n.currentTime-f.deb)>.4&&n.readyState)n.currentTime=f.deb;n.muted=!bruit;n.volume=1;T.forEach(q=>q.b.classList.toggle('vient',q==f));
  const va=()=>{n.removeEventListener('playing',va);if(attend!=f)return;attend=null;const o=V[a];o.classList.remove('la');n.classList.add('la');o.pause();o.muted=true;a=1-a;ici.trait.style.transform='';ici=f;etat();f.b.classList.remove('vient');setTimeout(()=>{if(!attend&&V[1-a].f!=T[(ici.i+1)%6])mets(V[1-a],T[(ici.i+1)%6])},1500)};
  n.addEventListener('playing',va);n.play().catch(()=>{n.muted=true;if(bruit){bruit=false;etat()}n.play().catch(()=>{})})}
-function etat(){corps.toggle('sonne',bruit);corps.toggle('muet',!bruit);$('.avec').textContent=ici.nom;son.textContent=bruit?'Couper le son':'Mettre le son';T.forEach(q=>{q.b.classList.toggle('la',q==ici);q.b.setAttribute('aria-pressed',String(q==ici))})}
+function etat(){corps.toggle('sonne',bruit);corps.toggle('muet',!bruit);$('.avec').textContent=ici.nom;mot.textContent=bruit?'Couper le son':'Mettre le son';son.setAttribute('aria-label',mot.textContent);corps.toggle('showreel',ici.id=='showreel');if(ici.id!='showreel')vue(false);T.forEach(q=>{q.b.classList.toggle('la',q==ici);q.b.setAttribute('aria-pressed',String(q==ici))})}
 
 // ------- le seul geste : le son, et la couleur avec
 let passe=0;function bascule(x){bruit=!bruit;const v=V[a];film.style.setProperty('--x',(x==null?50:x)+'%');void film.offsetWidth;v.muted=!bruit;v.volume=1;if(v.paused)v.play().catch(()=>{});
@@ -24,18 +25,22 @@ film.addEventListener('click',e=>{const dx=e.clientX-gx;if(Math.abs(dx)>45)retur
 // au doigt, glisser sur le cote change de film
 film.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-gx,dy=t.clientY-gy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){e.preventDefault();coupe(T[(ici.i+(dx<0?1:5))%6])}});
 son.addEventListener('click',()=>bascule());
-$('#plein').addEventListener('click',()=>{const v=V[a];if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+// le showreel : rendu ou viewport, meme image, meme instant
+vp.addEventListener('click',()=>{vue(!corps.contains('viewport'));bouge()});
+$('#plein').addEventListener('click',()=>{if(document.fullscreenElement)return document.exitFullscreen();const v=V[a];if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 // sur la liste : changer de film, ou se deplacer dans celui qui joue
 for(const f of T)f.b.addEventListener('click',e=>{if(f!=ici)return coupe(f);const r=f.b.getBoundingClientRect(),v=V[a];if(v.duration&&e.detail)v.currentTime=f.deb+cl((e.clientX-r.left)/r.width)*(v.duration-f.deb-.3)});
 for(const f of T)f.b.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'&&f!=ici&&!attend)mets(V[1-a],f)});
-addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==' '&&!e.target.closest('button')){e.preventDefault();bascule()}else if(e.key=='ArrowRight')coupe(T[(ici.i+1)%6]);else if(e.key=='ArrowLeft')coupe(T[(ici.i+5)%6]);bouge()});
+addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==' '&&!e.target.closest('button')){e.preventDefault();bascule()}else if((e.key=='v'||e.key=='V')&&ici.id=='showreel')vp.click();else if(e.key=='ArrowRight')coupe(T[(ici.i+1)%6]);else if(e.key=='ArrowLeft')coupe(T[(ici.i+5)%6]);bouge()});
 // tout s'efface quand on regarde
 function bouge(){corps.remove('repos');clearTimeout(veille);veille=setTimeout(()=>corps.add('repos'),2300)}
-let sx=innerWidth/2,sy=innerHeight*.42,mx=sx,my=sy,dedans=true;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;mx=e.clientX;my=e.clientY;dedans=!e.target.closest||!e.target.closest('header,#liste,footer');bouge()},{passive:true});
-function place(){const h=innerHeight>innerWidth*1.02;corps.toggle('haut',h);corps.toggle('large',!h);for(const v of V)if(v.f)v.classList.toggle('entier',(v.f.i==3||v.f.i==4)&&!h)}
+let sx=innerWidth/2,sy=innerHeight*.42,mx=sx,my=sy,dedans=true;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;mx=e.clientX;my=e.clientY;dedans=!e.target.closest||!e.target.closest('header,#liste,footer,#vp');bouge()},{passive:true});
+function place(){const h=innerHeight>innerWidth*1.02;corps.toggle('haut',h);corps.toggle('large',!h)}
 addEventListener('resize',place);place();
-function tour(){requestAnimationFrame(tour);const v=V[a];if(v.duration)ici.trait.style.transform=`scaleX(${cl((v.currentTime-ici.deb)/(v.duration-ici.deb)).toFixed(4)})`;if(corps.contains('large')){sx+=(mx-sx)*.24;sy+=(my-sy)*.24;const w=son.offsetWidth,h=son.offsetHeight;son.style.transform=`translate3d(${cl(sx-w/2,8,innerWidth-w-8).toFixed(1)}px,${cl(sy-h/2,8,innerHeight-h-8).toFixed(1)}px,0)`;son.style.opacity=dedans?'':'0'}}
+const rythme=[7.1,10.3,8.2,12.7,9.4];let niveau=0;
+function tour(ms){requestAnimationFrame(tour);const v=V[a];{const q=VOLUMES[ici.id]||'',k=Math.floor(v.currentTime-ici.deb),n=bruit&&!v.paused?((q.charCodeAt(cl(k,0,q.length-1))||48)-48)/60:0;niveau+=(n-niveau)*.14;barres.forEach((b,i)=>b.style.transform=`scaleY(${(.085+niveau*.9*(.25+.75*Math.abs(Math.sin(ms/1000*rythme[i]+i*1.7)))).toFixed(3)})`)}if(v.duration)ici.trait.style.transform=`scaleX(${cl((v.currentTime-ici.deb)/(v.duration-ici.deb)).toFixed(4)})`;if(corps.contains('large')){sx+=(mx-sx)*.24;sy+=(my-sy)*.24;const g=sx>innerWidth-190,w=son.offsetWidth;son.classList.toggle('agauche',g);son.style.transform=`translate3d(${(g?sx-w+15:sx-15).toFixed(1)}px,${(sy-18).toFixed(1)}px,0)`;son.style.opacity=dedans?'':'0'}}
 document.addEventListener('visibilitychange',()=>{const v=V[a];if(document.hidden)v.pause();else v.play().catch(()=>{})});
+if(!film.requestFullscreen)addEventListener('click',()=>corps.toggle('sansplein',ici.id=='showreel'));
 const go=()=>{mets(V[0],T[0]);V[0].play().catch(()=>{});setTimeout(()=>{if(!attend&&!V[1-a].src)mets(V[1-a],T[1])},3000);etat();requestAnimationFrame(tour)};
 const mc=navigator.mediaCapabilities;if(mc)mc.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="av01.0.08M.10"',width:1920,height:1080,bitrate:1800000,framerate:24}}).then(r=>{av1=r.supported&&r.smooth&&(r.powerEfficient||innerWidth>900)}).catch(()=>{}).then(go);else go();
 self.__v3={T,V,coupe,bascule,get ici(){return ici},get bruit(){return bruit},get v(){return V[a]}};

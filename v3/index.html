@@ -9,12 +9,12 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../media/icone.svg" type="image/svg+xml">
 <link rel="preload" href="affiche.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="muet">
 <header>
   <a class="logo" href="./" aria-label="OPN Studio"></a>
-  <nav aria-label="Contact"><a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a><a href="https://www.instagram.com/studio_opn/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@opn_studio" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/SEB_DZN" target="_blank" rel="noopener">X</a></nav>
+  <a class="contact" href="contact/">Me contacter</a>
 </header>
 <main>
   <div id="film">
@@ -24,10 +24,11 @@
     <div class="ombre"></div>
   </div>
   <h1><span class="sans">Il manque <br>quelque chose.</span><span class="avec" aria-live="polite"></span></h1>
-  <div class="boutons"><button id="son">Mettre le son</button><button id="plein">Plein écran</button></div>
+  <div class="boutons"><button id="son"><span class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></button><button id="plein">Plein écran</button><button id="vp" aria-pressed="false">Voir le viewport</button></div>
   <div id="liste" role="group" aria-label="Vidéos"></div>
 </main>
-<footer><a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
-<script src="app.js?v=4"></script>
+<footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
+<script src="volumes.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
