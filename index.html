@@ -4,66 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OPN Studio</title>
-<meta name="description" content="OPN Studio, sound design et montage vidéo. Choisissez une ligne, montez le son.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="OPN Studio, sound design et montage vidéo. Sans le son, il manque quelque chose.">
+<link rel="canonical" href="https://proopnstudio.github.io/">
 <meta property="og:title" content="OPN Studio">
-<meta property="og:description" content="Choisissez une ligne, montez le son.">
+<meta property="og:description" content="Sound design et montage vidéo. Sans le son, il manque quelque chose.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://proopnstudio.github.io/">
-<link rel="canonical" href="https://proopnstudio.github.io/">
-<meta property="og:image" content="https://proopnstudio.github.io/media/partage.jpg">
+<meta property="og:image" content="https://proopnstudio.github.io/media/partage-son.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="media/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=202612262202">
+<link rel="preload" href="affiche.webp" as="image">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<div id="page">
-  <header>
-    <a class="logo" href="#haut" aria-label="OPN Studio"></a>
-    <h1>Montez le son.</h1>
-    <nav aria-label="Sections"><a href="#monstre">Le cyclope</a><a href="#contact">Contact</a></nav>
-  </header>
-  <main>
-    <section id="films" aria-label="Vidéos"></section>
-
-    <section id="monstre">
-      <canvas id="oeil" aria-hidden="true"></canvas>
-      <div class="texte">
-        <h2>Réveillez <br>le cyclope</h2>
-        <p id="mode" aria-live="polite"></p>
-      </div>
-      <div class="etagere"></div>
-      <div class="table"></div>
-      <div class="commandes"><button id="ecoute" hidden></button><button id="voirfilm" hidden>Voir le making-of</button><button id="vide" hidden>Recommencer</button></div>
-      <canvas id="verre" aria-hidden="true"></canvas>
-      <div class="atelier"></div>
-    </section>
-
-    <section id="contact">
-      <h2>À vous</h2>
-      <p>Un film, une vidéo, une idée. Envoyez-la, même muette.</p>
-      <a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a>
-      <p class="reseaux" id="reseaux"></p>
-      <footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
-    </section>
-  </main>
-</div>
-
-<div id="ecran" role="dialog" aria-modal="true" aria-label="Lecteur" hidden>
-  <video playsinline></video>
-  <i class="attente"></i>
-  <div class="hud">
-    <p class="nom"></p>
-    <button class="fermer">Fermer</button>
-    <div class="barre" role="slider" tabindex="0" aria-label="Position dans la vidéo" aria-valuemin="0"><canvas></canvas><i></i></div>
+<body class="muet">
+<header>
+  <a class="logo" href="./" aria-label="OPN Studio"></a>
+  <a class="contact" href="contact/">Me contacter</a>
+</header>
+<main>
+  <div id="film">
+    <video class="la" muted playsinline preload="auto" poster="affiche.webp"></video>
+    <video muted playsinline preload="metadata"></video>
+    <div class="gris g"></div><div class="gris d"></div>
+    <div class="ombre"></div>
   </div>
-</div>
-
-<script src="reglages.js?v=202612262202"></script>
-<script src="donnees.js?v=202612262202"></script>
-<script src="app.js?v=202612262202"></script>
+  <h1><span class="sans">Il manque <br>quelque chose.</span><span class="avec" aria-live="polite"></span></h1>
+  <div class="boutons"><button id="son"><span class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></button><button id="plein">Plein écran</button><button id="vp" aria-pressed="false">Voir le viewport</button></div>
+  <div id="liste" role="group" aria-label="Vidéos"></div>
+</main>
+<footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
+<script src="volumes.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

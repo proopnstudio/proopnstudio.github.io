@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OPN Studio</title>
+<meta name="description" content="OPN Studio, sound design et montage vidéo. Choisissez une ligne, montez le son.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../media/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=202612262202">
+</head>
+<body>
+<div id="page">
+  <header>
+    <a class="logo" href="#haut" aria-label="OPN Studio"></a>
+    <h1>Montez le son.</h1>
+    <nav aria-label="Sections"><a href="#monstre">Le cyclope</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="films" aria-label="Vidéos"></section>
+
+    <section id="monstre">
+      <canvas id="oeil" aria-hidden="true"></canvas>
+      <div class="texte">
+        <h2>Réveillez <br>le cyclope</h2>
+        <p id="mode" aria-live="polite"></p>
+      </div>
+      <div class="etagere"></div>
+      <div class="table"></div>
+      <div class="commandes"><button id="ecoute" hidden></button><button id="voirfilm" hidden>Voir le making-of</button><button id="vide" hidden>Recommencer</button></div>
+      <canvas id="verre" aria-hidden="true"></canvas>
+      <div class="atelier"></div>
+    </section>
+
+    <section id="contact">
+      <h2>À vous</h2>
+      <p>Un film, une vidéo, une idée. Envoyez-la, même muette.</p>
+      <a class="mail" href="mailto:pro.opnstudio@gmail.com">pro.opnstudio@gmail.com</a>
+      <p class="reseaux" id="reseaux"></p>
+      <footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
+    </section>
+  </main>
+</div>
+
+<div id="ecran" role="dialog" aria-modal="true" aria-label="Lecteur" hidden>
+  <video playsinline></video>
+  <i class="attente"></i>
+  <div class="hud">
+    <p class="nom"></p>
+    <button class="fermer">Fermer</button>
+    <div class="barre" role="slider" tabindex="0" aria-label="Position dans la vidéo" aria-valuemin="0"><canvas></canvas><i></i></div>
+  </div>
+</div>
+
+<script src="reglages.js?v=202612262202"></script>
+<script src="donnees.js?v=202612262202"></script>
+<script src="app.js?v=202612262202"></script>
+</body>
+</html>

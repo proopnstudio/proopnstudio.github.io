@@ -1,13 +1,13 @@
-@font-face{font-family:Titre;src:url(../../polices/titre.woff) format("woff");font-display:swap}
-@font-face{font-family:Texte;font-weight:500;src:url(../../polices/texte-500.woff) format("woff");font-display:swap}
-@font-face{font-family:Texte;font-weight:600;src:url(../../polices/texte-600.woff) format("woff");font-display:swap}
+@font-face{font-family:Titre;src:url(../polices/titre.woff) format("woff");font-display:swap}
+@font-face{font-family:Texte;font-weight:500;src:url(../polices/texte-500.woff) format("woff");font-display:swap}
+@font-face{font-family:Texte;font-weight:600;src:url(../polices/texte-600.woff) format("woff");font-display:swap}
 :root{color-scheme:dark;--marge:max(clamp(18px,3vw,52px),env(safe-area-inset-left,0px));--net:cubic-bezier(.75,0,.1,1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#000;color:#fff;font:500 18px/1.45 Texte,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,p,ul{margin:0;padding:0;list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 header{position:relative;z-index:2;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--marge)}
-.logo{width:82px;height:42px;background:url(../../media/logo.svg) left center/contain no-repeat}
+.logo{width:82px;height:42px;background:url(../media/logo.svg) left center/contain no-repeat}
 .retour,.boutons>*{font-weight:600;font-size:17px;line-height:1;padding:15px 20px;border:2px solid #fff;transition:background .15s,color .15s}
 /* l'etoile arrive en noir et blanc, puis prend sa couleur */
 .image{position:absolute;z-index:0;top:0;right:0;height:100vh;height:100dvh;width:min(58vw,96vh);overflow:hidden}
