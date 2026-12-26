@@ -1,7 +1,7 @@
 'use strict';{
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,corps=document.body.classList,F='media/films/';
 const T=[['oppenheimer','Oppenheimer',7.15],['odyssey','The Odyssey',6.95],['creator','The Creator',5.9],['etoile','L’étoile respire',0],['cyclope','Le cri du cyclope',0],['showreel','Showreel 2026',0]].map(([id,nom,deb],i)=>({id,nom,deb,i}));
-const film=$('#film'),son=$('#son'),liste=$('#liste'),V=[...document.querySelectorAll('#film video')];const mot=$('.mot'),barres=[...document.querySelectorAll('.barres i')],vp=$('#vp'),vue=oui=>{corps.toggle('viewport',oui);vp.textContent=oui?'Voir le rendu':'Voir le viewport';vp.setAttribute('aria-pressed',String(oui))};
+const film=$('#film'),son=$('#son'),liste=$('#liste'),V=[...document.querySelectorAll('#film video')];const mot=$('#son .mot'),motC=$('#curseur .mot'),curseur=$('#curseur'),barres=[...document.querySelectorAll('#son .barres i')],traits=[...document.querySelectorAll('#curseur .barres i')],vp=$('#vp'),vue=oui=>{corps.toggle('viewport',oui);vp.textContent=oui?'Voir le rendu':'Voir le viewport';vp.setAttribute('aria-pressed',String(oui))};
 let a=0,ici=T[0],bruit=false,av1=false,beni=false,attend=null,veille=0;
 for(const f of T){const b=document.createElement('button');b.innerHTML='<i></i><span></span>';b.lastChild.textContent=f.nom;f.b=b;f.trait=b.firstChild;liste.append(b)}
 
@@ -10,10 +10,10 @@ const src=(f,t=f.deb)=>`${F}${f.id=='showreel'?'showreel-double':f.id}${av1?'-av
 function mets(v,f,t){if(v.f==f&&v.src)return;v.f=f;v.src=src(f,t);v.classList.toggle('double',f.id=='showreel');v.load()}
 for(const v of V){v.addEventListener('loadedmetadata',()=>{if(v.f&&v.f.deb&&v.currentTime<v.f.deb-.3)v.currentTime=v.f.deb});v.addEventListener('ended',()=>{if(v==V[a])coupe(T[(ici.i+1)%6])});v.addEventListener('error',()=>{if(av1&&v.f){av1=false;const f=v.f;v.f=null;mets(v,f);if(v==V[a]||attend==f)v.play().catch(()=>{})}})}
 // changer de film : un cut, franc, des que le suivant est pret
-function coupe(f){if(f==ici&&!attend)return;const n=V[1-a];attend=f;mets(n,f);if(Math.abs(n.currentTime-f.deb)>.4&&n.readyState)n.currentTime=f.deb;n.muted=!bruit;n.volume=1;T.forEach(q=>q.b.classList.toggle('vient',q==f));
+function coupe(f){if(f==ici&&!attend)return;const n=V[1-a];attend=f;mets(n,f);if(Math.abs(n.currentTime-f.deb)>.4&&n.readyState)n.currentTime=f.deb;n.muted=!bruit;n.volume=1;T.forEach(q=>{q.b.classList.toggle('vient',q==f);q.b.classList.toggle('la',q==f)});if(corps.contains('sonne'))$('.avec').textContent=f.nom;
  const va=()=>{n.removeEventListener('playing',va);if(attend!=f)return;attend=null;const o=V[a];o.classList.remove('la');n.classList.add('la');o.pause();o.muted=true;a=1-a;ici.trait.style.transform='';ici=f;etat();f.b.classList.remove('vient');setTimeout(()=>{if(!attend&&V[1-a].f!=T[(ici.i+1)%6])mets(V[1-a],T[(ici.i+1)%6])},1500)};
- n.addEventListener('playing',va);n.play().catch(()=>{n.muted=true;if(bruit){bruit=false;etat()}n.play().catch(()=>{})})}
-function etat(){corps.toggle('sonne',bruit);corps.toggle('muet',!bruit);$('.avec').textContent=ici.nom;mot.textContent=bruit?'Couper le son':'Mettre le son';son.setAttribute('aria-label',mot.textContent);corps.toggle('showreel',ici.id=='showreel');if(ici.id!='showreel')vue(false);T.forEach(q=>{q.b.classList.toggle('la',q==ici);q.b.setAttribute('aria-pressed',String(q==ici))})}
+ n.addEventListener('playing',va);n.play().catch(e=>{if(attend!=f||!e||e.name!='NotAllowedError')return;n.muted=true;if(bruit){bruit=false;etat()}n.play().catch(()=>{})})}
+function etat(){corps.toggle('sonne',bruit);corps.toggle('muet',!bruit);$('.avec').textContent=ici.nom;mot.textContent=bruit?'Couper le son':'Mettre le son';motC.textContent=mot.textContent;corps.toggle('showreel',ici.id=='showreel');if(ici.id!='showreel')vue(false);T.forEach(q=>{q.b.classList.toggle('la',q==ici);q.b.setAttribute('aria-pressed',String(q==ici))})}
 
 // ------- le seul geste : le son, et la couleur avec
 let passe=0;function bascule(x){bruit=!bruit;const v=V[a];film.style.setProperty('--x',(x==null?50:x)+'%');void film.offsetWidth;v.muted=!bruit;v.volume=1;if(v.paused)v.play().catch(()=>{});
@@ -29,19 +29,23 @@ son.addEventListener('click',()=>bascule());
 vp.addEventListener('click',()=>{vue(!corps.contains('viewport'));bouge()});
 $('#plein').addEventListener('click',()=>{if(document.fullscreenElement)return document.exitFullscreen();const v=V[a];if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
 // sur la liste : changer de film, ou se deplacer dans celui qui joue
-for(const f of T)f.b.addEventListener('click',e=>{if(f!=ici)return coupe(f);const r=f.b.getBoundingClientRect(),v=V[a];if(v.duration&&e.detail)v.currentTime=f.deb+cl((e.clientX-r.left)/r.width)*(v.duration-f.deb-.3)});
+let coupeA=0;const surTrait=(f,e)=>f==ici&&e.detail!==0&&e.clientY-f.b.getBoundingClientRect().top<15;
+for(const f of T)f.b.addEventListener('click',e=>{const r=f.b.getBoundingClientRect(),v=V[a],x=(r.left+r.width/2)/innerWidth*100;if(f==ici&&!attend){if(performance.now()-coupeA<500)return;if(surTrait(f,e)&&v.duration)v.currentTime=f.deb+cl((e.clientX-r.left)/r.width)*(v.duration-f.deb-.3);else{v.currentTime=f.deb;if(v.paused)v.play().catch(()=>{})}if(!bruit)bascule(x);return}
+ coupeA=performance.now();if(!bruit){bruit=true;film.style.setProperty('--x',x+'%');corps.add('passe');clearTimeout(passe);passe=setTimeout(()=>corps.remove('passe'),900)}coupe(f);bouge()});
 for(const f of T)f.b.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'&&f!=ici&&!attend)mets(V[1-a],f)});
 addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==' '&&!e.target.closest('button')){e.preventDefault();bascule()}else if((e.key=='v'||e.key=='V')&&ici.id=='showreel')vp.click();else if(e.key=='ArrowRight')coupe(T[(ici.i+1)%6]);else if(e.key=='ArrowLeft')coupe(T[(ici.i+5)%6]);bouge()});
 // tout s'efface quand on regarde
 function bouge(){corps.remove('repos');clearTimeout(veille);veille=setTimeout(()=>corps.add('repos'),2300)}
 document.documentElement.addEventListener('pointerleave',()=>corps.add('dehors'));
-// tout est efface et on clique sur un titre qu'on ne voit pas : on le fait juste revenir
-addEventListener('click',e=>{if(corps.contains('repos')&&corps.contains('sonne')&&corps.contains('large')&&e.detail&&e.target.closest('header,#liste,#vp')){e.preventDefault();e.stopPropagation();bouge()}},true);
-let bas=0,sx=innerWidth/2,sy=innerHeight*.42,mx=sx,my=sy;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;mx=e.clientX;my=e.clientY;const u=e.target.closest&&e.target.closest('header,#liste,footer,#vp');corps.add('souris');corps.remove('dehors');corps.toggle('surui',!!u);bouge()},{passive:true});
+// au doigt seulement : interface effacee, un toucher la fait revenir sans rien lancer. A la souris, un clic marche toujours
+let cachee=false;addEventListener('pointerdown',e=>{cachee=e.pointerType=='touch'&&['repos','sonne','large'].every(c=>corps.contains(c))},true);
+addEventListener('click',e=>{if(cachee&&e.detail&&e.target.closest('header,#liste,#vp')){e.preventDefault();e.stopPropagation();bouge()}cachee=false},true);
+let forme=0,gx2=0,gy2=0,sx=innerWidth/2,sy=innerHeight*.42,mx=sx,my=sy;addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;mx=e.clientX;my=e.clientY;const u=e.target.closest&&e.target.closest('header,#liste,footer,#vp');corps.add('souris');corps.remove('dehors');forme=u?(e.target.closest('#liste button')==ici.b&&surTrait(ici,{detail:1,clientY:my})?2:e.target.closest('#liste button,a,#vp')?1:0):0;corps.toggle('surui',!!u);corps.toggle('surclic',forme==1);corps.toggle('surblanc',forme==1&&!!e.target.closest('#liste button:not(.la),.contact'));corps.toggle('surtrait',forme==2);bouge()},{passive:true});
 function place(){const h=innerHeight>innerWidth*1.02;corps.toggle('haut',h);corps.toggle('large',!h)}
 addEventListener('resize',place);place();
-const rythme=[7.1,10.3,8.2,12.7,9.4];let niveau=0;
-function tour(ms){requestAnimationFrame(tour);const v=V[a];{const q=VOLUMES[ici.id]||'',k=Math.floor(v.currentTime-ici.deb),n=bruit&&!v.paused?((q.charCodeAt(cl(k,0,q.length-1))||48)-48)/60:0;niveau+=(n-niveau)*.14;barres.forEach((b,i)=>b.style.transform=`scaleY(${(.085+niveau*.9*(.25+.75*Math.abs(Math.sin(ms/1000*rythme[i]+i*1.7)))).toFixed(3)})`)}if(v.duration)ici.trait.style.transform=`scaleX(${cl((v.currentTime-ici.deb)/(v.duration-ici.deb)).toFixed(4)})`;if(corps.contains('large')){sx+=(mx-sx)*.24;sy+=(my-sy)*.24;bas+=((corps.contains('surui')?36:0)-bas)*.24;const g=!corps.contains('surui')&&sx>innerWidth-190,w=son.offsetWidth;son.classList.toggle('agauche',g);son.style.transform=`translate3d(${(g?sx-w+15:sx-15).toFixed(1)}px,${(sy-18+bas).toFixed(1)}px,0)`;}}
+const rythme=[7.1,10.3,8.2,12.7,9.4],LECTURE=[1,.77,.54,.31,.1],hc=[.085,.085,.085,.085,.085];let niveau=0;
+function tour(ms){requestAnimationFrame(tour);const v=V[a];{const q=VOLUMES[ici.id]||'',k=Math.floor(v.currentTime-ici.deb),n=bruit&&!v.paused?((q.charCodeAt(cl(k,0,q.length-1))||48)-48)/60:0;niveau+=(n-niveau)*.14;const R=rythme.map((r,i)=>.085+niveau*.9*(.25+.75*Math.abs(Math.sin(ms/1000*r+i*1.7))));barres.forEach((b,i)=>b.style.transform=`scaleY(${R[i].toFixed(3)})`);// curseur : le son en temps normal, un triangle de lecture sur ce qui se clique, un trait sur la ligne d'avancement
+ traits.forEach((b,i)=>{const c=forme==1?LECTURE[i]*.72:forme==2?(i==2?.9:0):R[i];hc[i]+=(c-hc[i])*.3;b.style.transform=`scaleY(${hc[i].toFixed(3)})`})}if(v.duration)ici.trait.style.transform=`scaleX(${cl((v.currentTime-ici.deb)/(v.duration-ici.deb)).toFixed(4)})`;if(corps.contains('large')){sx+=(mx-sx)*.24;sy+=(my-sy)*.24;const g=!corps.contains('surui')&&sx>innerWidth-190,w=curseur.offsetWidth,dx=forme==1?13:0,dy=forme==1?14:0;gx2+=(dx-gx2)*.3;gy2+=(dy-gy2)*.3;curseur.classList.toggle('agauche',g);curseur.style.transform=`translate3d(${((g?sx-w+15:sx-15)+gx2).toFixed(1)}px,${(sy-18+gy2).toFixed(1)}px,0)`;}}
 document.addEventListener('visibilitychange',()=>{const v=V[a];if(document.hidden)v.pause();else v.play().catch(()=>{})});
 if(!film.requestFullscreen)addEventListener('click',()=>corps.toggle('sansplein',ici.id=='showreel'));
 // a l'arrivee, le premier film part de l'image d'attente (affiche.webp = 9,6 s) : pas de saut quand il se met a bouger

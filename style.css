@@ -31,9 +31,11 @@ h1{position:absolute;z-index:1;left:var(--marge);bottom:calc(var(--bas) + 40px);
 .sonne h1{font-size:clamp(36px,min(5.4vw,11vh),104px)}
 
 /* le curseur : cinq barres, a plat quand c'est muet, au rythme du vrai volume quand il y a le son */
-#son{position:absolute;z-index:2;left:0;top:0;display:flex;align-items:center;gap:11px;color:#fff;font-weight:600;font-size:15px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8);will-change:transform;transition:opacity .25s}
+#son{display:flex;align-items:center;gap:11px;font-weight:600;line-height:1;white-space:nowrap}
+.large #son{position:absolute;z-index:3;right:var(--marge);bottom:calc(var(--bas) + 110px);background:#fff;color:#000;padding:10px 18px;opacity:0;pointer-events:none}.large #son:focus-visible{opacity:1}
+#curseur{position:fixed;z-index:15;left:0;top:0;display:flex;align-items:center;gap:11px;color:#fff;font-weight:600;font-size:15px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8);will-change:transform;transition:opacity .25s}
 .barres{display:flex;align-items:center;gap:3.5px;height:36px;flex:none}.barres i{width:3px;height:36px;background:currentColor;box-shadow:0 0 0 1px rgba(0,0,0,.28);transform:scaleY(.085)}
-.large.sonne .mot{display:none}.large .agauche{flex-direction:row-reverse}
+.large.sonne #curseur .mot{display:none}#curseur.agauche{flex-direction:row-reverse}.haut #curseur{display:none}
 
 #plein,#vp{display:none}
 .showreel #vp{display:block;position:absolute;z-index:3;right:var(--marge);bottom:calc(var(--bas) + 44px);background:#fff;color:#000;font-weight:600;font-size:17px;line-height:1;padding:17px 20px}.boutons{display:contents}
@@ -42,14 +44,22 @@ h1{position:absolute;z-index:1;left:var(--marge);bottom:calc(var(--bas) + 40px);
 #liste button{position:relative;height:56px;padding-top:14px;font-weight:600;font-size:clamp(14px,1.2vw,18px);line-height:1.2;color:rgba(255,255,255,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #liste button::before,#liste i{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:rgba(255,255,255,.32)}#liste i{background:#fff;transform:scaleX(0);transform-origin:0 0}
 #liste .la{color:#fff}
-#liste .vient::before{animation:vient .8s linear infinite alternate}@keyframes vient{to{background:rgba(255,255,255,.75)}}
+#liste .vient::before{animation:vient .8s linear infinite alternate}@keyframes vient{from{transform:scaleX(0);transform-origin:0 0}to{transform:none;transform-origin:0 0;background:#fff}}
 footer{position:fixed;z-index:2;left:var(--marge);right:var(--marge);bottom:12px;font-size:12px;line-height:1.35;color:rgba(255,255,255,.62);transition:opacity .35s}
-@media(hover:hover){.contact:hover{background:#fff;color:#000}#vp:hover{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}#liste button:hover{color:#fff}}
+@media(hover:hover){.contact:hover{background:#fff;color:#000}#vp:hover{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}}
 /* avec le son, tout s'efface : il ne reste que le film */
-.large.sonne.repos header,.large.sonne.repos h1,.large.sonne.repos #liste,.large.sonne.repos footer,.large.sonne.repos .ombre,.large.sonne.repos #son,.large.sonne.repos #vp{opacity:0}
+.large.sonne.repos header,.large.sonne.repos h1,.large.sonne.repos #liste,.large.sonne.repos footer,.large.sonne.repos .ombre,.large.sonne.repos #curseur,.large.sonne.repos #vp{opacity:0}
 /* a la souris, la fleche du systeme n'existe plus : seulement les barres, qui s'effacent avec le reste */
 .souris.large,.souris.large *{cursor:none!important}
-.surui .mot{display:none}.surui #son{z-index:9}.dehors #son{opacity:0}
+/* curseur : sur ce qui se clique, les barres se ferment en un triangle de lecture plein, borde pour rester net sur le texte */
+.surui #curseur .mot{display:none}#curseur .barres{transition:opacity .12s}
+#curseur svg{position:absolute;left:0;top:3px;overflow:visible;opacity:0;transform:scale(.4);transition:transform .22s cubic-bezier(.2,1.3,.4,1),opacity .1s}#curseur path{fill:#fff;stroke:#000;stroke-width:4;stroke-linejoin:round;paint-order:stroke}
+.surclic #curseur svg{opacity:1;transform:none}.surclic #curseur .barres{opacity:0}.surblanc #curseur path{fill:#000;stroke:#fff}.dehors #curseur{opacity:0}
+/* un titre qu'on peut lancer s'allume en entier */
+.souris.large #liste button{padding-left:12px;margin-left:-12px;width:calc(100% + 12px)}.souris.large #liste button::before,.souris.large #liste i{left:12px;width:calc(100% - 12px)}
+.souris.large #liste button:not(.la):hover{background:#fff;color:#000}.souris.large #liste button:not(.la):hover::before{background:#fff}
+.souris.large #liste .la:hover::before,.souris.large #liste .la:hover i{height:7px}
+
 
 /* telephone debout : un carre, le reste dessous */
 .haut main{position:static}.haut{display:flex;flex-direction:column;overflow:auto}
@@ -60,7 +70,7 @@ footer{position:fixed;z-index:2;left:var(--marge);right:var(--marge);bottom:12px
 .haut h1{position:relative;left:auto;bottom:auto;padding:0 var(--marge);height:0;font-size:clamp(34px,11.6vw,76px)}.haut h1 span{position:absolute;left:var(--marge);bottom:16px}.haut.sonne h1{font-size:clamp(28px,8.6vw,60px)}.haut .avec{white-space:nowrap}
 .haut #son{position:static;transform:none!important;opacity:1!important;text-shadow:none;justify-content:center;background:#fff;color:#000;pointer-events:auto;flex:1 1 0;text-align:center;padding:12px 8px;font-size:18px}.haut .barres,.haut .barres i{height:24px;box-shadow:none}.haut .boutons{display:flex;flex-wrap:wrap;gap:10px;margin:16px var(--marge) 0}.haut.sonne #son{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .haut.sonne #plein{display:block;flex:1 1 0;text-align:center;font-weight:600;font-size:18px;line-height:1;background:#fff;color:#000}
-.haut.showreel #vp{position:static;flex:1 0 100%;text-align:center;font-size:18px;padding:18px 8px}.haut.showreel.sonne #plein{box-shadow:none}.haut.sonne.sansplein #plein{display:none}
+.haut.showreel #vp{position:static;flex:none;margin:12px var(--marge) 0;text-align:center;font-size:18px;padding:18px 8px}.haut.showreel.sonne #plein{box-shadow:none}.haut.sonne.sansplein #plein{display:none}
 .haut #liste{position:static;margin:12px var(--marge) 0;grid-template-columns:1fr 1fr;gap:0 14px}.haut #liste button{height:46px;padding-top:13px;font-size:16px}.haut #liste button::before,.haut #liste i{height:2px}
 .haut footer{position:static;flex:none;padding:6px var(--marge) max(12px,env(safe-area-inset-bottom,0px));font-size:11px}
 @media(max-height:480px){header{height:52px}.large footer{display:none}.large #liste{bottom:6px}.large #liste button{height:42px;padding-top:11px}.large h1{bottom:62px}}

@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="media/icone.svg" type="image/svg+xml">
 <link rel="preload" href="affiche.webp" as="image">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 <script>try{if(sessionStorage.vu)document.documentElement.className='deja'}catch(e){}</script>
 </head>
 <body class="muet">
@@ -35,11 +35,13 @@
     <div class="ombre"></div>
   </div>
   <h1><span class="sans">Il manque <br>quelque chose.</span><span class="avec" aria-live="polite"></span></h1>
-  <div class="boutons"><button id="son"><span class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></button><button id="plein">Plein écran</button><button id="vp" aria-pressed="false">Voir le viewport</button></div>
+  <div class="boutons"><button id="son"><span class="barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></button><button id="plein">Plein écran</button></div>
   <div id="liste" role="group" aria-label="Vidéos"></div>
+<button id="vp" aria-pressed="false">Voir le viewport</button>
 </main>
 <footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
+<div id="curseur" aria-hidden="true"><svg viewBox="0 0 28 30" width="28" height="30"><path d="M5 4L24 15L5 26Z"/></svg><span class="barres"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></div>
 <script src="volumes.js?v=7"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
