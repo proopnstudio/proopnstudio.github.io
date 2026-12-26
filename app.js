@@ -58,7 +58,7 @@ const Son={ctx:null,an:null,bus:null,lp:null,f:new Uint8Array(1024),w:new Uint8A
  reveil(){if(!this.ctx){const C=self.AudioContext||self.webkitAudioContext;this.ctx=new C({latencyHint:'interactive'});if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}
    const c=this.ctx;this.bus=c.createGain();this.lp=c.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=20000;this.lp.Q.value=.3;this.an=c.createAnalyser();this.an.fftSize=2048;this.an.smoothingTimeConstant=.55;this.an.minDecibels=-82;this.an.maxDecibels=-18;this.bus.connect(this.lp).connect(this.an).connect(c.destination)}
   if(this.ctx.state!='running')this.ctx.resume();return this.ctx.state=='running'},
- charge(n){return this.cache[n]||(this.cache[n]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='sons/'+n+'.js?v=202612262134';s.onload=ok;s.onerror=ko;document.head.append(s)}).then(async()=>{const O=self.OfflineAudioContext||self.webkitOfflineAudioContext;const o={};await Promise.all(Object.entries(self.SONS[n]).map(async([k,b])=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);o[k]=await new Promise((r,x)=>new O(2,48000,48000).decodeAudioData(u.buffer,r,x))}));delete self.SONS[n];return o}))},
+ charge(n){return this.cache[n]||(this.cache[n]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='sons/'+n+'.js?v=202612262139';s.onload=ok;s.onerror=ko;document.head.append(s)}).then(async()=>{const O=self.OfflineAudioContext||self.webkitOfflineAudioContext;const o={};await Promise.all(Object.entries(self.SONS[n]).map(async([k,b])=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);o[k]=await new Promise((r,x)=>new O(2,48000,48000).decodeAudioData(u.buffer,r,x))}));delete self.SONS[n];return o}))},
  // lance toutes les pistes d'un son au meme instant ; g[nom] = son volume
  joue(b,{depuis=0,boucle=false}={}){const c=this.ctx,t0=c.currentTime+.02,L={},S=[];const o=c.createGain();o.connect(this.bus);for(const k in b){const s=c.createBufferSource(),g=c.createGain();s.buffer=b[k];s.loop=boucle;g.gain.value=0;s.connect(g).connect(o);s.start(t0,depuis);L[k]=g;S.push(s)}
   this.lp.frequency.cancelScheduledValues(t0);this.lp.frequency.setValueAtTime(20000,t0);const lat=c.outputLatency||c.baseLatency||0;
@@ -166,9 +166,6 @@ var FIN=1;let REGLE=16,ETQ=26;{const m0=mesure;mesure=function(){REGLE=parseFloa
 let av=0,lent=.016,bas=0;const tourne=ms=>{if(!Cy.vu)return;requestAnimationFrame(tourne);const now=ms/1000,dt=cl(now-av,.001,.05);av=now;if(document.hidden||ouvert)return;Son.lis();cyclope(now,dt);if(dt<.049){lent=lent*.96+dt*.04;if(lent>.0235&&FIN>.5&&++bas>50){FIN*=.8;bas=0;lent=.017}}};document.addEventListener('visibilitychange',()=>document.hidden&&taire());
 new IntersectionObserver(e=>{const a=Cy.vu;Cy.vu=e[0].isIntersecting;if(Cy.vu){Son.charge('monstre').catch(()=>{});if(go===null)pretGL();mesure();if(!a)requestAnimationFrame(tourne)}else if(Cy.piste)taire()}).observe(sec);
 boutons();
-
-// ===================================================================== « A vous », ecrit par la lumiere
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#contact').classList.add('ecrit');o.disconnect()}},{threshold:.35}).observe($('.avous'));
 
 self.__opn={ouvre,ferme,film,Cy,Son,lignes,get ouvert(){return ouvert}};
 }
