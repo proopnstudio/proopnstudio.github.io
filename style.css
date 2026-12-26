@@ -44,10 +44,12 @@ h1{position:absolute;z-index:1;left:var(--marge);bottom:calc(var(--bas) + 40px);
 #liste .la{color:#fff}
 #liste .vient::before{animation:vient .8s linear infinite alternate}@keyframes vient{to{background:rgba(255,255,255,.75)}}
 footer{position:fixed;z-index:2;left:var(--marge);right:var(--marge);bottom:12px;font-size:12px;line-height:1.35;color:rgba(255,255,255,.62);transition:opacity .35s}
-@media(hover:hover){.contact:hover{background:#fff;color:#000}#liste button:hover{color:#fff}#film{cursor:none}}
+@media(hover:hover){.contact:hover{background:#fff;color:#000}#vp:hover{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #fff}#liste button:hover{color:#fff}}
 /* avec le son, tout s'efface : il ne reste que le film */
 .large.sonne.repos header,.large.sonne.repos h1,.large.sonne.repos #liste,.large.sonne.repos footer,.large.sonne.repos .ombre,.large.sonne.repos #son,.large.sonne.repos #vp{opacity:0}
-.large.sonne.repos{cursor:none}
+/* a la souris, la fleche du systeme n'existe plus : seulement les barres, qui s'effacent avec le reste */
+.souris.large,.souris.large *{cursor:none!important}
+.surui .mot{display:none}.surui #son{z-index:9}.dehors #son{opacity:0}
 
 /* telephone debout : un carre, le reste dessous */
 .haut main{position:static}.haut{display:flex;flex-direction:column;overflow:auto}
