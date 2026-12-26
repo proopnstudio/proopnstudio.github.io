@@ -66,3 +66,8 @@ footer{position:fixed;z-index:2;left:var(--marge);right:var(--marge);bottom:12px
 @media(max-height:480px){header{height:52px}.large footer{display:none}.large #liste{bottom:6px}.large #liste button{height:42px;padding-top:11px}.large h1{bottom:62px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 @media(max-height:780px){.haut #film{height:42vh;height:42dvh}.haut #son{padding:9px 8px}.haut.showreel #vp{padding:14px 8px}.haut #liste button{height:40px;padding-top:11px;font-size:15px}}
+/* l'entree : cinq barres pendant le chargement, puis l'ecran s'ouvre le long des cinq lignes */
+#entree{position:fixed;inset:0;z-index:20;overflow:hidden;cursor:none;animation:secours 0s 6s forwards}
+#entree b{position:absolute;top:0;bottom:0;background:#000;will-change:transform}#entree b:first-child{left:0;width:100%}
+#entree i{position:absolute;left:-2px;top:0;width:4px;height:100%;background:#fff;opacity:0;will-change:transform}
+@keyframes secours{to{visibility:hidden}}.deja #entree{display:none}
