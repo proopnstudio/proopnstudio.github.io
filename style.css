@@ -12,6 +12,10 @@ main{position:fixed;inset:0}
 /* le film, plein cadre */
 #film{position:absolute;inset:0;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
 #film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}#film video.la{visibility:visible}
+/* videos verticales : la lumiere de l'image deborde sur toute la page */
+#lueur{position:absolute;inset:0;opacity:0;visibility:hidden}#lueur canvas{position:absolute;inset:0;width:100%;height:100%;filter:saturate(1.35)}
+/* un grain tres fin, pour que les degrades sombres ne fassent pas de paliers */
+#lueur::after{content:"";position:absolute;inset:0;background:url(media/grain.png) 0 0/160px}
 /* showreel : une seule video, le rendu en haut et le viewport en bas ; on montre l'une ou l'autre moitie */
 #film{--lw:min(100vw,177.78vh);--cy:50%}
 #film video.double{inset:auto;left:50%;top:var(--cy);width:var(--lw);height:calc(var(--lw)*1.125);margin-left:calc(var(--lw)*-.5);margin-top:calc(var(--lw)*-.28125);object-fit:fill;clip-path:inset(0 0 50% 0)}
