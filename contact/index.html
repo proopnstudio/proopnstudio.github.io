@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><!--garde--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BDbHm4VeHnh475euddvFMtjyow3uhAjfkW0B4m9qEto=' 'sha256-mXILHeAJcvZtZUsnMo3aCOTeBPG+aMPGiV013X2GkvU='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}}</script><!--/garde-->
+<meta charset="utf-8"><!--garde--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fmxfr7i8lflxmOewH2sPzhwFFDahAKdW/BaYzKkJWlw=' 'sha256-NgczisUJ5WfvlGX+rMtEkCfRm+NlzTfYAwhvojHuwpE='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}window.stop()}</script><!--/garde-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contact, OPN Studio</title>
 <meta name="description" content="Contacter OPN Studio pour un sound design, un montage, du motion design, un reportage ou une miniature.">
@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../media/icone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="contact.css?v=7">
+<link rel="apple-touch-icon" href="../media/icone-180.png">
+<link rel="stylesheet" href="contact.css?v=dbef0e60">
 </head>
 <body>
 <div class="image" aria-hidden="true"><img src="etoile.webp" alt=""><i></i><i></i></div>
@@ -34,7 +35,7 @@
   </ul>
 </main>
 <script>
-{const b=document.getElementById('copie');b.addEventListener('click',async()=>{const t='pro.opnstudio@gmail.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const i=document.createElement('textarea');i.value=t;document.body.append(i);i.select();ok=document.execCommand('copy');i.remove()}b.textContent=ok?'Adresse copiée':t;setTimeout(()=>b.textContent='Copier l’adresse',2200)});
+{let retour=0;const b=document.getElementById('copie');b.addEventListener('click',async()=>{const t='pro.opnstudio@gmail.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const i=document.createElement('textarea');i.value=t;i.readOnly=true;i.style.position='fixed';i.style.opacity='0';document.body.append(i);try{i.select();ok=document.execCommand('copy')}catch(x){}finally{i.remove();b.focus()}}b.textContent=ok?'Adresse copiée':t;clearTimeout(retour);retour=setTimeout(()=>b.textContent='Copier l’adresse',2200)});
 const go=()=>setTimeout(()=>document.body.classList.add('couleur'),450),i=document.querySelector('img');i.complete?go():i.addEventListener('load',go)}
 </script>
 </body>

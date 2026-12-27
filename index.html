@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><!--garde--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-BDbHm4VeHnh475euddvFMtjyow3uhAjfkW0B4m9qEto=' 'sha256-tz51B8rGL2KjvHXuTLIQTUlSlQWdi/s5FoNX1yqe4hQ='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}}</script><!--/garde-->
+<meta charset="utf-8"><!--garde--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Fmxfr7i8lflxmOewH2sPzhwFFDahAKdW/BaYzKkJWlw=' 'sha256-kTEF4mRAegYZgeFeFO8PHykWJWlaSTVL53/FvW+3FcI='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location.href}catch(e){}window.stop()}</script><!--/garde-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OPN Studio</title>
 <meta name="description" content="OPN Studio, sound design et montage vidéo. Sans le son, il manque quelque chose.">
@@ -18,8 +18,9 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="media/icone.svg" type="image/svg+xml">
 <link rel="preload" href="affiche.webp" as="image">
-<link rel="stylesheet" href="style.css?v=13">
-<script>try{if(sessionStorage.vu)document.documentElement.className='deja'}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=b95d923b">
+<link rel="apple-touch-icon" href="media/icone-180.png">
+<script>document.documentElement.className='js';try{if(sessionStorage.vu)document.documentElement.className='deja'}catch(e){}</script>
 </head>
 <body class="muet">
 <div id="entree" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i></div>
@@ -39,9 +40,10 @@
   <div id="liste" role="group" aria-label="Vidéos"></div>
 <button id="vp" aria-pressed="false">Voir le viewport</button>
 </main>
+<noscript><p class="sansjs">Activez JavaScript pour voir les vidéos, ou <a href="contact/">écrivez-moi</a>.</p></noscript>
 <footer>Bandes-annonces re-sonorisées par OPN Studio, projets personnels sans lien avec les studios. Films, images et musiques appartiennent à leurs ayants droit.</footer>
 <div id="curseur" aria-hidden="true"><svg viewBox="0 0 28 30" width="28" height="30"><path d="M5 4L24 15L5 26Z"/></svg><span class="barres"><i></i><i></i><i></i><i></i><i></i></span><span class="mot">Mettre le son</span></div>
-<script src="volumes.js?v=7"></script>
-<script src="app.js?v=13"></script>
+<script src="volumes.js?v=352f2295"></script>
+<script src="app.js?v=f7e5060a"></script>
 </body>
 </html>
