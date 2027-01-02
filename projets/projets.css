@@ -74,8 +74,9 @@ h2{font:600 clamp(17px,1.7vw,28px)/1.2 Texte,"Segoe UI",sans-serif;text-wrap:bal
 @media(max-width:760px){header{height:62px}.logo{width:64px;height:33px}nav{gap:10px}.cadre{font-size:16px;padding:12px 14px}h1{font-size:clamp(44px,15vw,90px);padding-bottom:20px}
 #grille{grid-template-columns:1fr 1fr;gap:30px 12px}.tuile{grid-column:span 2}.debout{grid-column:span 1}.debout:last-child{grid-column:span 2;justify-self:center;width:calc(50% - 6px)}.mini{margin-bottom:11px}.tuile:not(.debout) .mini{margin-left:calc(var(--marge)*-1);margin-right:calc(var(--marge)*-1)}}
 /* debout : la video prend toute la largeur, les commandes tiennent sous le pouce */
-@media(orientation:portrait){#scene{--g:100vw}.haut,.bas{padding-left:var(--marge);padding-right:var(--marge)}.ouvert.vertical:not(.plein) #place{height:min(70vh,177.78vw);height:min(70dvh,177.78vw);aspect-ratio:auto}
-h2{font-size:clamp(18px,5vw,28px)}.rangee{gap:18px;flex-wrap:wrap}#heure{margin-right:auto}#ailleurs{order:1;margin:0;width:100%;padding:12px 0;font-weight:500;font-size:16px}#volume{display:none}#temps{margin-top:6px}}
+@media(orientation:portrait){#scene{--g:100vw}.haut,.bas{padding-left:var(--marge);padding-right:var(--marge)}.ouvert.vertical:not(.plein) #place{height:min(70vh,177.78vw,calc(100vh - 216px));height:min(70dvh,177.78vw,calc(100dvh - 216px));aspect-ratio:auto}
+h2{font-size:clamp(18px,5vw,28px);max-height:none}.rangee{gap:18px;flex-wrap:wrap}#heure{margin-right:auto}#ailleurs{order:1;margin:0;width:100%;padding:12px 0;font-weight:500;font-size:16px}#volume{display:none}#temps{margin-top:6px}}
+@media(max-width:380px){.rangee{column-gap:8px}#heure{min-width:0;font-size:16px}#plein{font-size:16px}}
 @media(max-width:420px){#muet .mot{display:none}#muet{padding:12px 6px}}
 @media(max-height:560px) and (orientation:landscape){#scene{--g:min(70vw,112vh);--g:min(70vw,112dvh)}.haut{padding-bottom:8px}.cadre{padding:10px 14px}#temps{height:24px;padding-top:10px}#temps::before,#temps i{top:10px}#volume,#ailleurs,.ouvert:not(.plein) #muet .mot{display:none}#plein{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}*:not(#entree){animation:none!important}}
