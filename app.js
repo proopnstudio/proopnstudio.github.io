@@ -56,6 +56,8 @@ son.addEventListener('click',()=>bascule());
 // le showreel : rendu ou viewport, meme image, meme instant
 vp.addEventListener('click',()=>{vue(!corps.contains('viewport'));bouge()});
 $('#plein').addEventListener('click',()=>{if(document.fullscreenElement)return document.exitFullscreen();const v=V[a];if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+// en plein ecran, il ne reste que le film : un vrai bouton pour en sortir, qui ne touche pas au son
+$('#sortir').addEventListener('click',e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen()});
 // sur la liste : changer de film, ou se deplacer dans celui qui joue
 let coupeA=0;const surTrait=(f,e)=>f==ici&&e.detail!==0&&e.clientY-f.b.getBoundingClientRect().top<15;
 for(const f of T)f.b.addEventListener('click',e=>{const r=f.b.getBoundingClientRect(),v=V[a],x=(r.left+r.width/2)/innerWidth*100;if(f==ici&&!attend){if(performance.now()-coupeA<500)return;if(surTrait(f,e)&&v.duration)v.currentTime=f.deb+cl((e.clientX-r.left)/r.width)*(v.duration-f.deb-.3);else{v.currentTime=f.deb;if(v.paused)joue(v).catch(()=>{})}if(!bruit)bascule(x);return}
@@ -93,16 +95,11 @@ const go=()=>{mets(V[0],T[0],9.6);reveille();setTimeout(()=>T.forEach(f=>new Ima
 // AV1 : plus leger et plus net, si l'appareil le lit sans effort ; le showreel est deux fois plus haut, il est verifie a part
 const mc=navigator.mediaCapabilities,peut=(h,debit)=>mc.decodingInfo({type:'file',video:{contentType:`video/mp4; codecs="av01.0.${h>1200?12:'08'}M.10"`,width:1920,height:h,bitrate:debit,framerate:24}}).then(r=>r.supported&&r.smooth&&(r.powerEfficient||(innerWidth>900&&navigator.hardwareConcurrency>=8))).catch(()=>false);
 if(mc)Promise.all([peut(1080,1100000),peut(2160,2700000)]).then(([x,y])=>{av1=x;av1double=x&&y}).finally(go);else go();
-// ------- l'entree : une seule fois par visite, jamais plus de deux secondes et demie d'attente
-function entree(){const e=$('#entree');if(!e||document.documentElement.className!='js'){e&&e.remove();return}
- const W=innerWidth,H=innerHeight,P=[...e.querySelectorAll('b')],L=[...e.querySelectorAll('i')],X=L.map((_,k)=>(k+.5)/5*W),B=[0,...X,W];P.forEach((p,j)=>{p.style.left=Math.floor(B[j])+'px';p.style.width=Math.ceil(B[j+1]-Math.floor(B[j]))+1+'px';p.style.transformOrigin=(j==0?0:j==5?100:50)+'% 50%'});
- const pas=W<700?13:16,haut=W<700?62:84,x=k=>W/2+(k-2)*pas,t0=performance.now();let polices=false,vite=false,fini=false,h=[];document.fonts.ready.then(()=>polices=true);e.addEventListener('pointerdown',()=>vite=true);
- const bat=ms=>{if(fini)return;const t=(ms-t0)/1000,pret=V[a].readyState>=3&&polices,u=cl((t-.08)/.6),k=u*u*(3-2*u);h=L.map((l,i)=>{const v=5+(haut-5)*k*(.22+.78*Math.abs(Math.sin(t*rythme[i]*.62+i*1.7)));l.style.opacity=1;l.style.transform=`translate3d(${x(i)}px,0,0) scaleY(${v/H})`;return v});if((pret&&t>.8)||t>1.1||(vite&&t>.2)){fini=true;ouvre()}else requestAnimationFrame(bat)};
- const ouvre=async()=>{const net='cubic-bezier(.75,0,.1,1)',doux=matchMedia('(prefers-reduced-motion:reduce)').matches;try{sessionStorage.vu=1}catch(_){}if(doux){e.remove();return}
-  await Promise.all(L.map((l,i)=>l.animate([{transform:`translate3d(${x(i)}px,0,0) scaleY(${h[i]/H})`},{transform:`translate3d(${X[i]}px,0,0) scaleY(1)`}],{duration:430,delay:Math.abs(i-2)*28,easing:net,fill:'both'}).finished));
-  L.forEach(l=>l.animate([{opacity:1},{opacity:0}],{duration:240,delay:120,fill:'both'}));await Promise.all(P.map((p,j)=>p.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:560,delay:j==0||j==5?40:0,easing:net,fill:'both'}).finished));e.remove();const q=corps.contains('souris')&&document.elementFromPoint(mx,my);if(q)q.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:mx,clientY:my,pointerType:'mouse'}))};
- requestAnimationFrame(bat)}
-entree();
+// ------- l'entree et le passage vers les projets (passage.js)
+PASSAGE.entree(()=>V[a].readyState>=3,()=>{const q=corps.contains('souris')&&document.elementFromPoint(mx,my);if(q)q.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:mx,clientY:my,pointerType:'mouse'}))});
+// on part vers les projets : le son s'eteint en douceur ; si on revient par le bouton retour, il est a sa place
+addEventListener('depart',()=>{const t0=performance.now(),f=()=>{const k=1-(performance.now()-t0)/600;V.forEach(v=>v.volume=cl(k));if(k>0)requestAnimationFrame(f)};f()});
+addEventListener('revenu',()=>{V.forEach(v=>v.volume=1);if(!dort)joue(V[a]).catch(()=>{})});
 // pour les essais, seulement sur mon ordinateur
 if(location.hostname=='localhost')self.__v3={T,V,coupe,bascule,get ici(){return ici},get attend(){return attend},get bruit(){return bruit},get v(){return V[a]}};
 }

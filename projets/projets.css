@@ -1,0 +1,86 @@
+@font-face{font-family:Titre;src:url(../polices/titre.woff) format("woff");font-display:swap}
+@font-face{font-family:Texte;font-weight:500;src:url(../polices/texte-500.woff) format("woff");font-display:swap}
+@font-face{font-family:Texte;font-weight:600;src:url(../polices/texte-600.woff) format("woff");font-display:swap}
+:root{color-scheme:dark;--marge:max(clamp(18px,3vw,52px),env(safe-area-inset-left,0px));--net:cubic-bezier(.75,0,.1,1)}
+*{box-sizing:border-box;min-width:0}html{background:#000;scrollbar-width:none}html::-webkit-scrollbar{display:none}html.ouvert{overflow:hidden}
+body{margin:0;position:relative;min-height:100vh;min-height:100dvh;background:#000;color:#fff;font:500 17px/1.4 Texte,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2{margin:0;font-weight:400}a{color:inherit;text-decoration:none}img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+header{height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--marge)}
+nav{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:82px;height:42px;background:url(../media/logo.svg) left center/contain no-repeat}
+.cadre{flex:none;font-weight:600;font-size:17px;line-height:1;padding:15px 20px;border:2px solid #fff;transition:background .15s,color .15s}
+.barres{display:flex;align-items:center;gap:3.5px;height:24px;flex:none}.barres i{width:3px;height:24px;background:currentColor;transform:scaleY(.12)}
+#son,#muet{display:flex;align-items:center;gap:11px;font-weight:600;line-height:1;white-space:nowrap}#son{margin-right:14px;padding:12px 0;display:none}.souris #son{display:flex}
+h1{padding:clamp(6px,2vh,22px) var(--marge) clamp(24px,4.4vh,48px);font:400 clamp(44px,min(8.6vw,17vh),168px)/.98 Titre,"Arial Black",sans-serif;letter-spacing:-.045em}
+
+/* la liste : trois videos longues par ligne, puis cinq formats courts */
+#grille{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(12px,1.5vw,26px);padding:0 var(--marge) max(64px,env(safe-area-inset-bottom,0px))}
+.tuile{grid-column:span 5;display:block;-webkit-tap-highlight-color:transparent}.debout{grid-column:span 3}
+.mini{display:block;position:relative;overflow:hidden;background:#111;margin-bottom:15px}.mini img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:filter .4s}.debout .mini img{aspect-ratio:9/16}
+.tuile b{display:block;font-weight:600;font-size:clamp(16px,1.25vw,21px);line-height:1.25;text-wrap:balance}.tuile small{display:block;margin-top:4px;font-size:clamp(14px,1vw,16px);color:rgba(255,255,255,.66)}
+/* celle qu'on regarde garde sa couleur, les autres s'effacent derriere elle */
+.souris.choisi .tuile:not(.vif) img{filter:grayscale(1) brightness(.45)}
+/* le trait : il cherche pendant que la video arrive, puis il avance avec elle */
+.mini i{position:absolute;z-index:6;left:0;bottom:0;width:100%;height:4px;background:#fff;transform:scaleX(0);transform-origin:0 0;opacity:0}.vif .mini i{opacity:1}
+.vif.vient .mini i,.vient #temps i{animation:vient .8s linear infinite alternate}@keyframes vient{from{transform:scaleX(0)}to{transform:none}}
+
+/* le lecteur : un seul pour toute la page. Il se pose sur la vignette survolee, et c'est lui qui grandit quand on clique */
+#lecteur{position:absolute;z-index:5;left:0;top:0;overflow:hidden;background:#000;visibility:hidden;pointer-events:none;transform-origin:0 0}
+#lecteur.la{visibility:visible}#lecteur>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ecran{position:absolute;inset:0;opacity:0;transition:opacity .25s,filter .5s}#ecran iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000}
+.joue #ecran{opacity:1}
+/* en survol, l'habillage de YouTube (titre, logo) reste hors de la vignette ; en grand, son lecteur est entier */
+#lecteur:not(.grand) #ecran iframe{top:-70px;height:calc(100% + 140px)}
+#lecteur.grand{position:fixed;z-index:12}.plein #lecteur>img{object-fit:contain}
+/* sans le son, il manque la couleur */
+.ouvert.silence #ecran{filter:grayscale(1) contrast(1.15)}
+/* YouTube demande quelque chose au visiteur : on le laisse repondre */
+.bloque #lecteur.grand{pointer-events:auto}.bloque #ecran{opacity:1;filter:none}
+
+#scene{--g:min(70vw,calc((100vh - 184px)*1.7778));--g:min(70vw,calc((100dvh - 184px)*1.7778));position:fixed;z-index:10;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;touch-action:none;user-select:none;-webkit-user-select:none}
+.ouvert #scene{opacity:1;visibility:visible;transition:opacity .4s}
+.lueur{position:absolute;inset:0;overflow:hidden}.lueur img{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(70px) saturate(1.35) brightness(.5)}
+.lueur::after{content:"";position:absolute;inset:0;background:url(../media/grain.png) 0 0/160px,radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.72)),linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.18) 30%,rgba(0,0,0,.18) 65%,rgba(0,0,0,.66))}
+.haut,.bas{position:relative;width:var(--g)}.haut{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:16px}
+h2{font:600 clamp(17px,1.7vw,28px)/1.2 Texte,"Segoe UI",sans-serif;text-wrap:balance;max-height:2.4em;overflow:hidden}
+#place{position:relative;flex:none;width:var(--g);aspect-ratio:16/9;cursor:pointer}
+#temps{height:30px;padding-top:13px;position:relative;cursor:pointer;touch-action:none}
+#temps::before,#temps i,#volume::before,#volume i{content:"";position:absolute;left:0;top:13px;width:100%;height:4px;background:rgba(255,255,255,.34);transform-origin:0 50%}
+#temps i,#volume i{background:#fff;transform:scaleX(0)}
+.rangee{display:flex;align-items:center;gap:22px;min-height:44px;font-weight:600;line-height:1;white-space:nowrap}
+#jouer{flex:none;width:44px;height:44px;margin-left:-8px;display:grid;place-items:center}#jouer path{fill:#fff}#jouer .p{display:none}.marche #jouer .p{display:block}.marche #jouer .t{display:none}
+#heure{font-variant-numeric:tabular-nums;min-width:6.6em}#volume{position:relative;width:88px;height:30px;cursor:pointer;touch-action:none}
+#ailleurs{margin-left:auto;color:rgba(255,255,255,.72);padding:14px 0}#plein{padding:14px 0}
+#sortir{display:none}
+
+/* plein ecran : la video partout, les commandes par-dessus, et toujours un bouton pour sortir */
+.plein #scene{background:none;z-index:13}.plein .lueur,.plein .haut,.plein #plein,.plein #ailleurs{display:none}.plein #place{position:absolute;inset:0;width:auto;aspect-ratio:auto}
+.plein .bas{position:absolute;left:0;right:0;bottom:0;width:auto;padding:60px max(22px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px))}
+.plein #lecteur{z-index:11}.plein .bas{background:linear-gradient(transparent,rgba(0,0,0,.8));transition:opacity .35s}
+.plein #sortir{display:block;position:fixed;z-index:14;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));padding:14px 18px;font-weight:600;font-size:16px;line-height:1;background:rgba(0,0,0,.55);border:2px solid #fff;transition:opacity .35s}
+.bloque.plein #scene{pointer-events:none}.bloque.plein .bas{pointer-events:auto}
+.plein.repos .bas{opacity:0;pointer-events:none}.plein.repos #sortir{opacity:.5}
+
+/* le curseur du site */
+#curseur{position:fixed;z-index:15;left:0;top:0;color:#fff;pointer-events:none;will-change:transform;transition:opacity .25s;display:none}.souris #curseur{display:block}
+.souris,.souris *{cursor:none!important}#curseur .barres{height:36px;transition:opacity .12s}#curseur .barres i{height:36px;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+#curseur svg{position:absolute;left:0;top:3px;overflow:visible;opacity:0;transform:scale(.4);transition:transform .22s cubic-bezier(.2,1.3,.4,1),opacity .1s}#curseur path{fill:#fff;stroke:#000;stroke-width:4;stroke-linejoin:round;paint-order:stroke}
+.surclic #curseur svg{opacity:1;transform:none}.surclic #curseur .barres{opacity:0}.surblanc #curseur path{fill:#000;stroke:#fff}.dehors #curseur,.ouvert.repos #curseur{opacity:0}
+@media(hover:hover){.cadre:hover,#sortir:hover{background:#fff;color:#000}#temps:hover::before,#temps:hover i{height:8px;top:11px}#ailleurs:hover,#plein:hover,#muet:hover{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+
+/* telephone */
+@media(max-width:760px){header{height:62px}.logo{width:64px;height:33px}nav{gap:10px}.cadre{font-size:16px;padding:12px 14px}h1{font-size:clamp(44px,15vw,90px);padding-bottom:20px}
+#grille{grid-template-columns:1fr 1fr;gap:30px 12px}.tuile{grid-column:span 2}.debout{grid-column:span 1}.debout:last-child{grid-column:span 2;justify-self:center;width:calc(50% - 6px)}.mini{margin-bottom:11px}.tuile:not(.debout) .mini{margin-left:calc(var(--marge)*-1);margin-right:calc(var(--marge)*-1)}}
+/* debout : la video prend toute la largeur, les commandes tiennent sous le pouce */
+@media(orientation:portrait){#scene{--g:100vw}.haut,.bas{padding-left:var(--marge);padding-right:var(--marge)}.ouvert.vertical:not(.plein) #place{height:min(70vh,177.78vw);height:min(70dvh,177.78vw);aspect-ratio:auto}
+h2{font-size:clamp(18px,5vw,28px)}.rangee{gap:18px;flex-wrap:wrap}#heure{margin-right:auto}#ailleurs{order:1;margin:0;width:100%;padding:12px 0;font-weight:500;font-size:16px}#volume{display:none}#temps{margin-top:6px}}
+@media(max-width:420px){#muet .mot{display:none}#muet{padding:12px 6px}}
+@media(max-height:560px) and (orientation:landscape){#scene{--g:min(70vw,112vh);--g:min(70vw,112dvh)}.haut{padding-bottom:8px}.cadre{padding:10px 14px}#temps{height:24px;padding-top:10px}#temps::before,#temps i{top:10px}#volume,#ailleurs,.ouvert:not(.plein) #muet .mot{display:none}#plein{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}*:not(#entree){animation:none!important}}
+/* la transition : la meme que l'ecran de chargement */
+#entree{position:fixed;inset:0;z-index:20;overflow:hidden;cursor:none;animation:secours 0s 6s forwards}
+#entree b{position:absolute;top:0;bottom:0;background:#000;will-change:transform}#entree b:first-child{left:0;width:100%}
+#entree i{position:absolute;left:-2px;top:0;width:4px;height:100%;background:#fff;opacity:0;will-change:transform}
+@keyframes secours{to{visibility:hidden}}html:not(.js) #entree,html:not(.js):not(.deja) :is(#curseur,#son,#salle){display:none}
